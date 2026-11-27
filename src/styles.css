@@ -1,1 +1,66 @@
 /* You can add global styles to this file, and also import other style files */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, Arial, sans-serif;
+  background: #f4f6f8;
+  color: #222;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 12px 24px;
+  background: #1f2937;
+  color: #fff;
+}
+.brand { font-weight: bold; font-size: 1.2rem; }
+.topbar nav a { color: #cbd5e1; text-decoration: none; padding: 6px 10px; border-radius: 4px; }
+.topbar nav a.active { background: #374151; color: #fff; }
+
+.container { max-width: 1000px; margin: 24px auto; padding: 0 16px; }
+
+.page-header { display: flex; justify-content: space-between; align-items: center; }
+
+table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 6px; overflow: hidden; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #e5e7eb; }
+th { background: #f9fafb; font-size: 0.85rem; text-transform: uppercase; color: #555; }
+
+.btn {
+  display: inline-block;
+  padding: 6px 12px;
+  border: 1px solid #0b5ed7;
+  background: #0b5ed7;
+  color: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+.btn.secondary { background: #fff; color: #0b5ed7; }
+.btn.danger { background: #dc3545; border-color: #dc3545; }
+
+.info { color: #555; }
+.error { color: #b00020; background: #fdecea; padding: 10px; border-radius: 4px; }
+.low-stock { color: #b00020; font-weight: bold; }
+.card { background: #fff; padding: 16px 20px; border-radius: 6px; }
+
+.form { display: flex; flex-direction: column; gap: 6px; max-width: 520px; }
+.form label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; margin-top: 10px; }
+.form input, .form select, .form textarea {
+  padding: 8px 10px;
+  border: 1px solid #c4c9d0;
+  border-radius: 4px;
+  font: inherit;
+  font-weight: normal;
+}
+.form input.ng-invalid.ng-touched,
+.form select.ng-invalid.ng-touched,
+.form textarea.ng-invalid.ng-touched { border-color: #b00020; }
+.field-error { color: #b00020; }
+.actions { display: flex; gap: 10px; margin-top: 18px; }
+
+.spacer { flex: 1; }
+.user { color: #cbd5e1; }

@@ -1,0 +1,76 @@
+<div class="page-header">
+  <h2>{{ isEdit() ? 'Edit product' : 'Add product' }}</h2>
+</div>
+
+@if (loading()) {
+  <p class="info">Loading...</p>
+}
+
+@if (error()) {
+  <p class="error">{{ error() }}</p>
+}
+
+@if (!loading()) {
+  <form class="card form" [formGroup]="form" (ngSubmit)="save()">
+
+    <label>
+      Name
+      <input type="text" formControlName="name" />
+    </label>
+    @if (form.controls.name.touched && form.controls.name.invalid) {
+    @if (form.controls.name.hasError('required')) {
+    <small class="field-error">Name is required.</small>
+    }
+    @if (form.controls.name.hasError('maxlength')) {
+    <small class="field-error">Too long. Maximum is 150 characters.</small>
+      }
+    }
+    @if (form.controls.name.hasError('blank') && !form.controls.name.hasError('required')) {
+    <small class="field-error">Name cannot be only spaces.</small>
+    }
+
+    <label>
+      Description
+      <textarea rows="3" formControlName="description"></textarea>
+    </label>
+    @if (form.controls.description.touched && form.controls.description.invalid) {
+      <small class="field-error">Description can have at most 500 characters.</small>
+    }
+
+    <label>
+      Price (₹)
+      <input type="number" formControlName="price" />
+    </label>
+    @if (form.controls.price.touched && form.controls.price.invalid) {
+      <small class="field-error">Price must be greater than 0.</small>
+    }
+
+    <label>
+      Stock
+      <input type="number" formControlName="stock" />
+    </label>
+    @if (form.controls.stock.touched && form.controls.stock.invalid) {
+      <small class="field-error">Stock cannot be negative.</small>
+    }
+
+    <label>
+      Category
+      <select formControlName="categoryId">
+        <option [ngValue]="0">-- Select a category --</option>
+        @for (c of categories(); track c.id) {
+          <option [ngValue]="c.id">{{ c.name }}</option>
+        }
+      </select>
+    </label>
+    @if (form.controls.categoryId.touched && form.controls.categoryId.invalid) {
+      <small class="field-error">Please select a category.</small>
+    }
+
+    <div class="actions">
+      <button class="btn" type="submit" [disabled]="saving()">
+        {{ saving() ? 'Saving...' : 'Save' }}
+      </button>
+      <button class="btn secondary" type="button" (click)="cancel()">Cancel</button>
+    </div>
+  </form>
+}

@@ -1,0 +1,33 @@
+<div class="card login-box">
+  <h2>Sign in</h2>
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  <form class="form" [formGroup]="form" (ngSubmit)="submit()">
+    <label>
+      Username
+      <input type="text" formControlName="username" autocomplete="username" />
+    </label>
+    @if (form.controls.username.touched && form.controls.username.invalid) {
+      <small class="field-error">Username is required.</small>
+    }
+
+    <label>
+      Password
+      <input type="password" formControlName="password" autocomplete="current-password" />
+    </label>
+    @if (form.controls.password.touched && form.controls.password.invalid) {
+      <small class="field-error">Password is required.</small>
+    }
+
+    <div class="actions">
+      <button class="btn" type="submit" [disabled]="loading()">
+        {{ loading() ? 'Signing in...' : 'Sign in' }}
+      </button>
+    </div>
+  </form>
+
+  
+</div>

@@ -1,0 +1,22 @@
+<button class="btn secondary" (click)="goBack()">← Back to list</button>
+
+@if (loading()) {
+  <p class="info">Loading...</p>
+}
+
+@if (error()) {
+  <p class="error">{{ error() }}</p>
+}
+
+@if (product(); as p) {
+  <div class="card">
+    <h2>{{ p.name }}</h2>
+    <p><strong>Category:</strong> {{ p.categoryName }}</p>
+    <p><strong>Description:</strong> {{ p.description || 'No description' }}</p>
+    <p><strong>Price:</strong> {{ p.price | currency: 'INR' }}</p>
+    <p [class.low-stock]="p.stock < 20"><strong>Stock:</strong> {{ p.stock }}</p>
+    @if (auth.isAdmin()) {
+     <a class="btn" [routerLink]="['/products', p.id, 'edit']">Edit</a>
+    }
+  </div>
+}
